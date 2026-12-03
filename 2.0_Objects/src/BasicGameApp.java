@@ -40,12 +40,14 @@ public class BasicGameApp implements Runnable {
 	public BufferStrategy bufferStrategy;
 	public Image astroPic;
 	public Image TomPic;
+	public Image asteroidPic;
 
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
 	public Astronaut astro;
 
 	public Astronaut astro2;
+	public Asteroid asteroid1;
 	public Astronaut astro3;
 
 public int randomNumber;
@@ -69,10 +71,12 @@ public int randomNumber;
       //create (construct) the objects needed for the game and load up 
 		astroPic = Toolkit.getDefaultToolkit().getImage("astronaut.png"); //load the picture
 		TomPic = Toolkit.getDefaultToolkit().getImage("Tom.png"); //load the picture
+		asteroidPic = Toolkit.getDefaultToolkit().getImage("meteor"); //load the picture
 
 		astro = new Astronaut(10,100);
 		astro2 = new Astronaut((int) (Math.random() *900), (int) (Math.random() *600));
 		astro3 = new Astronaut((int) (Math.random() *600), (int) (Math.random() *150));
+		asteroid1 = new Asteroid((int) (Math.random() *900), (int) (Math.random() *600));
 
 		System.out.println(astro.dx);
 		astro.dx = 25;
@@ -110,6 +114,7 @@ astro2.dy = randomNumber;
 		astro.move();
 		astro2.move();
 		astro3.move();
+		asteroid1.move();
 
 
 
@@ -193,6 +198,7 @@ astro2.dy = randomNumber;
 		g.drawImage(astroPic, astro.xpos, astro.ypos, astro.width, astro.height, null);
 		g.drawImage(astroPic, astro2.xpos, astro2.ypos, astro2.width, astro2.height, null);
 		g.drawImage(astroPic, astro3.xpos, astro3.ypos, astro3.width, astro3.height, null);
+		g.drawImage(asteroidPic, asteroid1.xpos, asteroid1.ypos, asteroid1.width, asteroid1.height, null);
 
 		g.dispose();
 
