@@ -45,22 +45,22 @@ public class Aquariam implements Runnable {
 
     public BufferStrategy bufferStrategy;
     public Image astroPic;
-    public Image TomPic;
+    public Image OceanPic;
     public Image asteroidPic;
 
     //Declare the objects used in the program
     //These are things that are made up of more than one variable type
-    public  astro;
+
 
     public Tuna fish1;
     public Pogey fish2;
-    public Astronaut astro3;
+
 
     public int randomNumber;
     // Main method definition
     // This is the code that runs first and automatically
     public static void main(String[] args) {
-        BasicGameApp ex = new BasicGameApp();   //creates a new instance of the game
+        Aquariam ex = new Aquariam();   //creates a new instance of the game
         new Thread(ex).start();                 //creates a threads & starts up the code in the run( ) method
     }
 
@@ -69,24 +69,24 @@ public class Aquariam implements Runnable {
     // This has the same name as the class
     // This section is the setup portion of the program
     // Initialize your variables and construct your program objects here.
-    public BasicGameApp() {
+    public Aquariam() {
 
         setUpGraphics();
         randomNumber = (int)(Math.random() *10) +1;
         //variable and objects
         //create (construct) the objects needed for the game and load up
         astroPic = Toolkit.getDefaultToolkit().getImage("astronaut.png"); //load the picture
-        TomPic = Toolkit.getDefaultToolkit().getImage("Tom.png"); //load the picture
+        OceanPic = Toolkit.getDefaultToolkit().getImage("Ocean.png"); //load the picture
         asteroidPic = Toolkit.getDefaultToolkit().getImage("meteor"); //load the picture
 
         fish1  = new Tuna(10,100);
-        astro2 = new Astronaut((int) (Math.random() *900), (int) (Math.random() *600));
-        astro3 = new Astronaut((int) (Math.random() *600), (int) (Math.random() *150));
-        asteroid1 = new Asteroid((int) (Math.random() *900), (int) (Math.random() *600));
+        fish2 = new Pogey((int) (Math.random() *900), (int) (Math.random() *600));
 
-        System.out.println(astro.dx);
+
+
+        System.out.println(fish1.dx);
         fish1.dx = 25;
-        astro2.dy = randomNumber;
+        fish2.dy = randomNumber;
         //todo: give astro2 a random number between [1,10]
 
 
@@ -118,20 +118,19 @@ public class Aquariam implements Runnable {
         crashing();
         //calls the move( ) code in the objects
         fish1.move();
-        astro2.move();
-        astro3.move();
-        asteroid1.move();
+        fish2.move();
+
 
 
 
     }
 
     public void crashing(){
-        if(fish1.hitbox.intersects(astro2.hitbox)){
+        if(fish1.hitbox.intersects(fish2.hitbox)){
             System.out.println("crash");
-            System.out.println(astro.isCrashing);
+            System.out.println(fish1.isCrashing);
             fish1.dx = -fish1.dx;
-            astro2.dx = -astro2.dx;
+            fish2.dx = -fish2.dx;
 
             fish1.height = fish1.height+100;
 
@@ -140,9 +139,9 @@ public class Aquariam implements Runnable {
         }
 
 
-        if(!fish1.hitbox.intersects(astro2.hitbox)){ //! means it isnt happening
+        if(!fish1.hitbox.intersects(fish2.hitbox)){ //! means it isnt happening
 
-            astro.isCrashing = false;
+            fish1.isCrashing = false;
 
         }
 
@@ -199,12 +198,10 @@ public class Aquariam implements Runnable {
 
 
         //draw the image of the astronaut
-        g.drawImage(TomPic, 0, 0, WIDTH, HEIGHT, null);
+        g.drawImage(Ocean, 0, 0, WIDTH, HEIGHT, null);
 
-        g.drawImage(astroPic, astro.xpos, astro.ypos, astro.width, astro.height, null);
-        g.drawImage(astroPic, astro2.xpos, astro2.ypos, astro2.width, astro2.height, null);
-        g.drawImage(astroPic, astro3.xpos, astro3.ypos, astro3.width, astro3.height, null);
-        g.drawImage(asteroidPic, asteroid1.xpos, asteroid1.ypos, asteroid1.width, asteroid1.height, null);
+        g.drawImage(astroPic, fish1.xpos, fish1.ypos, fish1.width, fish1.height, null);
+        g.drawImage(astroPic, fish2.xpos, fish2.ypos, fish2.width, fish2.height, null);
 
         g.dispose();
 
