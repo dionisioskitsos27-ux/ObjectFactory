@@ -44,17 +44,17 @@ public class Aquariam implements Runnable {
     public JPanel panel;
 
     public BufferStrategy bufferStrategy;
-    public Image astroPic;
+    public Image PogeyPic;
     public Image OceanPic;
-    public Image asteroidPic;
-
+    public Image TunaPic;
+    public Image FishermenPic;
     //Declare the objects used in the program
     //These are things that are made up of more than one variable type
 
 
     public Tuna fish1;
     public Pogey fish2;
-
+public Fishermen man3;
 
     public int randomNumber;
     // Main method definition
@@ -75,18 +75,20 @@ public class Aquariam implements Runnable {
         randomNumber = (int)(Math.random() *10) +1;
         //variable and objects
         //create (construct) the objects needed for the game and load up
-        astroPic = Toolkit.getDefaultToolkit().getImage("astronaut.png"); //load the picture
-        OceanPic = Toolkit.getDefaultToolkit().getImage("Ocean.png"); //load the picture
-        asteroidPic = Toolkit.getDefaultToolkit().getImage("meteor"); //load the picture
+        TunaPic = Toolkit.getDefaultToolkit().getImage("tuna.jpeg"); //load the picture
+        OceanPic = Toolkit.getDefaultToolkit().getImage("Ocean.jpg"); //load the picture
+        PogeyPic = Toolkit.getDefaultToolkit().getImage("pogey.png"); //load the picture
+        FishermenPic = Toolkit.getDefaultToolkit().getImage("Fishermen.png"); //load the picture
 
         fish1  = new Tuna(10,100);
         fish2 = new Pogey((int) (Math.random() *900), (int) (Math.random() *600));
-
+man3 = new Fishermen(50,150);
 
 
         System.out.println(fish1.dx);
         fish1.dx = 25;
         fish2.dy = randomNumber;
+
         //todo: give astro2 a random number between [1,10]
 
 
@@ -119,6 +121,7 @@ public class Aquariam implements Runnable {
         //calls the move( ) code in the objects
         fish1.move();
         fish2.move();
+        man3.move();
 
 
 
@@ -198,10 +201,16 @@ public class Aquariam implements Runnable {
 
 
         //draw the image of the astronaut
-        g.drawImage(fish1, 0, WIDTH, HEIGHT, null);
+        g.drawImage(OceanPic, 0,0, WIDTH, HEIGHT, null);
 
-        g.drawImage(astroPic, fish1.xpos, fish1.ypos, fish1.width, fish1.height, null);
-        g.drawImage(astroPic, fish2.xpos, fish2.ypos, fish2.width, fish2.height, null);
+        if(fish2.isAlive == true) {
+            g.drawImage(PogeyPic, fish2.xpos, fish2.ypos, fish2.width, fish2.height, null);
+
+        }
+
+        g.drawImage(TunaPic, fish1.xpos, fish1.ypos, fish1.width, fish1.height, null);
+        g.drawImage(PogeyPic, fish2.xpos, fish2.ypos, fish2.width, fish2.height, null);
+        g.drawImage(FishermenPic, man3.xpos, man3.ypos, man3.width, man3.height, null);
 
         g.dispose();
 
