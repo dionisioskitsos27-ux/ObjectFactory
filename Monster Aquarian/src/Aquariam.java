@@ -198,7 +198,7 @@ public class Aquariam implements Runnable {
 
 
         //draw the image of the astronaut
-        g.drawImage(Ocean, 0, 0, WIDTH, HEIGHT, null);
+        g.drawImage(fish1, 0, WIDTH, HEIGHT, null);
 
         g.drawImage(astroPic, fish1.xpos, fish1.ypos, fish1.width, fish1.height, null);
         g.drawImage(astroPic, fish2.xpos, fish2.ypos, fish2.width, fish2.height, null);
